@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Random Keyboard</string>
+    <string name="keyboard_name">Random Keyboard</string>
+    <string name="subtype_en">English (random layout)</string>
+    <string name="setup_instructions">1. Tap \"Enable keyboard\" and switch on Random Keyboard.\n2. Tap \"Choose keyboard\" and select it.\n3. Tap a field below: the keys move every time the keyboard opens.</string>
+    <string name="enable_keyboard">Enable keyboard</string>
+    <string name="choose_keyboard">Choose keyboard</string>
+    <string name="try_text">Try text here</string>
+    <string name="try_pin">Try a PIN here (number pad)</string>
+    <string name="key_shift">Shift</string>
+    <string name="key_delete">Delete</string>
+    <string name="key_enter">Enter</string>
+    <string name="key_space">Space</string>
+    <string name="key_letters">Letters</string>
+    <string name="key_symbols">Numbers and symbols</string>
+</resources>
