@@ -4,10 +4,11 @@ name: Build APK
 
 on:
   push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write # only to publish the APK to the `apk` branch
 
 jobs:
   build:
@@ -32,3 +33,19 @@ jobs:
           name: RandomKeyboard-apk
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+
+      # Also keep the latest APK on the `apk` branch, so it can be fetched with plain git.
+      - name: Publish APK to the apk branch
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          mkdir out
+          cp app/build/outputs/apk/debug/app-debug.apk out/RandomKeyboard.apk
+          cd out
+          git init -q -b apk
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add RandomKeyboard.apk
+          git commit -qm "APK built from ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" apk
